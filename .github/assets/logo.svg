@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 160 60" role="img" aria-labelledby="title">
+  <title id="title">tinyuz-go</title>
+  <defs>
+    <g id="block" fill="#84919F">
+      <rect width="9" height="9" rx="1.5"/>
+      <rect x="12" width="9" height="9" rx="1.5" fill="#00ADD8"/>
+      <rect x="24" width="9" height="9" rx="1.5"/>
+      <rect y="12" width="9" height="9" rx="1.5"/>
+      <rect x="12" y="12" width="9" height="9" rx="1.5"/>
+      <rect x="24" y="12" width="9" height="9" rx="1.5" fill="#00ADD8"/>
+    </g>
+  </defs>
+  <use href="#block" x="6" y="7.5"/>
+  <use href="#block" x="42" y="7.5"/>
+  <use href="#block" x="6" y="31.5"/>
+  <use href="#block" x="42" y="31.5"/>
+  <path d="M85 30h25m-8-8 8 8-8 8" fill="none" stroke="#00ADD8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <use href="#block" x="121" y="19.5"/>
+  <path d="M127 8l10.5 6L148 8m-21 44 10.5-6 10.5 6" fill="none" stroke="#00ADD8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+</svg>
