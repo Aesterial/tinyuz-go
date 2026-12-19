@@ -1,0 +1,47 @@
+name: Test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    name: Go
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test -race ./...
+
+  compatibility:
+    name: C compatibility
+    runs-on: ubuntu-latest
+    env:
+      TINYUZ_REQUIRE_C: '1'
+      TINYUZ_C: ${{ github.workspace }}/.compat/tinyuz/tinyuz-literal
+      TINYUZ_C_NO_LITERAL: ${{ github.workspace }}/.compat/tinyuz/tinyuz
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/checkout@v4
+        with:
+          repository: sisong/tinyuz
+          ref: a382f336bcdeb41ff0691cc16939aea0e2e5f51f
+          path: .compat/tinyuz
+      - uses: actions/checkout@v4
+        with:
+          repository: sisong/HDiffPatch
+          ref: 4c752d8a96452e754d59e34ca8952405e4f0cc7e
+          path: .compat/HDiffPatch
+      - name: Build original decoders
+        run: |
+          make -C .compat/tinyuz -j2 MT=0
+          mv .compat/tinyuz/tinyuz .compat/tinyuz/tinyuz-literal
+          make -C .compat/tinyuz clean MT=0
+          CFLAGS=-Dtuz_isNeedLiteralLine=0 CXXFLAGS=-Dtuz_isNeedLiteralLine=0 make -C .compat/tinyuz -j2 MT=0
+      - run: go test -count=1 -run '^TestCDecodesGoOutput$' .
